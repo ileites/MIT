@@ -1,0 +1,64 @@
+{
+  "best_approach": {
+    "Approach": "Config_2_Balanced",
+    "Relevance": 0.77,
+    "Faithfulness": 0.927,
+    "Completeness": 0.943,
+    "Overall Score": 0.88,
+    "Mean Response Time (s)": 2.04,
+    "Rationale": "Same k as the baseline, with a little sampling freedom and room for a full answer. It checks whether a slightly more flexible generation improves the answers without changing the retrieved context."
+  },
+  "best_runtime_settings": {
+    "k": 5,
+    "temperature": 0.2,
+    "top_p": 0.9,
+    "max_tokens": 700
+  },
+  "all_test_results": [
+    {
+      "Approach": "Baseline Prompt",
+      "Relevance": 0.698,
+      "Faithfulness": 0.917,
+      "Completeness": 0.938,
+      "Overall Score": 0.851,
+      "Mean Response Time (s)": 2.22,
+      "Rationale": "Baseline prompt from Section 1 (k=5, temperature=0)."
+    },
+    {
+      "Approach": "GEPA Optimized Prompt",
+      "Relevance": 0.709,
+      "Faithfulness": 0.91,
+      "Completeness": 0.942,
+      "Overall Score": 0.854,
+      "Mean Response Time (s)": 2.13,
+      "Rationale": "GEPA-optimized prompt from Section 2 (k=5, temperature=0)."
+    },
+    {
+      "Approach": "Config_1_Precision_Focused",
+      "Relevance": 0.694,
+      "Faithfulness": 0.903,
+      "Completeness": 0.925,
+      "Overall Score": 0.841,
+      "Mean Response Time (s)": 2.09,
+      "Rationale": "Few chunks and deterministic, short answers. Fewer chunks mean less noise in the context (e.g. the table-of-contents chunk in 1.4), which should help Faithfulness, but a question that needs several sources may lose information (risk for Completeness)."
+    },
+    {
+      "Approach": "Config_2_Balanced",
+      "Relevance": 0.77,
+      "Faithfulness": 0.927,
+      "Completeness": 0.943,
+      "Overall Score": 0.88,
+      "Mean Response Time (s)": 2.04,
+      "Rationale": "Same k as the baseline, with a little sampling freedom and room for a full answer. It checks whether a slightly more flexible generation improves the answers without changing the retrieved context."
+    },
+    {
+      "Approach": "Config_3_Context_Heavy",
+      "Relevance": 0.711,
+      "Faithfulness": 0.913,
+      "Completeness": 0.945,
+      "Overall Score": 0.856,
+      "Mean Response Time (s)": 2.2,
+      "Rationale": "More chunks and longer answers. Broad questions (risk overviews, multi-source comparisons) need context from several filings or articles, which should help Completeness and Relevance, at the risk of mixing sources and periods (Faithfulness) and of a higher token cost."
+    }
+  ]
+}

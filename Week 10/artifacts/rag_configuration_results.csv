@@ -1,0 +1,6 @@
+Approach,Relevance,Faithfulness,Completeness,Overall Score,Mean Response Time (s),Rationale
+Config_2_Balanced,0.77,0.927,0.943,0.88,2.04,"Same k as the baseline, with a little sampling freedom and room for a full answer. It checks whether a slightly more flexible generation improves the answers without changing the retrieved context."
+Config_3_Context_Heavy,0.711,0.913,0.945,0.856,2.2,"More chunks and longer answers. Broad questions (risk overviews, multi-source comparisons) need context from several filings or articles, which should help Completeness and Relevance, at the risk of mixing sources and periods (Faithfulness) and of a higher token cost."
+GEPA Optimized Prompt,0.709,0.91,0.942,0.854,2.13,"GEPA-optimized prompt from Section 2 (k=5, temperature=0)."
+Baseline Prompt,0.698,0.917,0.938,0.851,2.22,"Baseline prompt from Section 1 (k=5, temperature=0)."
+Config_1_Precision_Focused,0.694,0.903,0.925,0.841,2.09,"Few chunks and deterministic, short answers. Fewer chunks mean less noise in the context (e.g. the table-of-contents chunk in 1.4), which should help Faithfulness, but a question that needs several sources may lose information (risk for Completeness)."
