@@ -7796,7 +7796,7 @@ a.anchor-link {
 <!-- End of mermaid configuration --></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light">
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffdfbede">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=087de1e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7804,6 +7804,64 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Week-10:-GlobalEdge-Financial-Intelligence-RAG-Project"><strong>Week 10: GlobalEdge Financial Intelligence RAG Project</strong><a class="anchor-link" href="#Week-10:-GlobalEdge-Financial-Intelligence-RAG-Project">¶</a></h1><p><strong>Ignacio Leites</strong></p>
 <p>Fri 20 Nov 2026</p>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fdc36db9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Index">Index<a class="anchor-link" href="#Index">¶</a></h2><ul>
+<li><strong>Problem Statement</strong><ul>
+<li>Business Context</li>
+<li>Objective</li>
+<li>Data Description</li>
+</ul>
+</li>
+<li><strong>Installing and Importing Necessary Libraries and Dependencies</strong></li>
+<li><strong>Environment Setup and Project Initialization</strong></li>
+<li><strong>Section 1: Baseline Retrieval-Augmented Generation (RAG) Pipeline</strong><ul>
+<li>1.1 Load the CSV files with <code>CSVLoader</code></li>
+<li>1.2 Load the SEC filings text and split it into chunks</li>
+<li>1.3 Build a local Chroma vector store</li>
+<li>1.4 Retrieve Context and Generate Answers using the Baseline RAG Pipeline</li>
+<li>1.5 Load the gold benchmark dataset and evaluate the baseline prompt</li>
+<li>1.6 Define the evaluation metrics</li>
+<li>1.7 Evaluate the baseline RAG on the golden examples dataset</li>
+</ul>
+</li>
+<li><strong>Section 2: DeepEval Prompt Optimization Layer</strong><ul>
+<li>2.1 Define the prompt template and model callback</li>
+<li>2.2 Optimize the prompt with GEPA</li>
+<li>2.3 Evaluate the optimized prompt on the benchmark dataset</li>
+<li>2.4 Compare optimized prompt with the baseline prompt</li>
+</ul>
+</li>
+<li><strong>Section 3: RAG Configuration Tuning and Evaluation</strong><ul>
+<li>3.1 Define the RAG configurations</li>
+<li>3.2 Create a runtime answering function</li>
+<li>3.3 Evaluate one configuration on a benchmark set</li>
+<li>3.4 Run all configurations on the test set</li>
+<li>3.5 Compare configurations</li>
+<li>3.6 Select the best overall approach</li>
+<li>3.7 Save the tuning results</li>
+</ul>
+</li>
+<li><strong>Section 4: Final RAG Inference Pipeline with the Optimized Prompt and Best RAG Configuration</strong><ul>
+<li>4.1 Define the final inference helper</li>
+<li>4.2 Define the final test cases</li>
+<li>4.3 Run the final test cases</li>
+</ul>
+</li>
+<li><strong>Conclusion</strong><ul>
+<li>Actionable Insights</li>
+<li>Recommendations</li>
+</ul>
+</li>
+</ul>
 </div>
 </div>
 </div>
@@ -9934,6 +9992,7 @@ Test set:
 <li>The three metrics target three different failures: a wrong conclusion (Relevance), invented facts or wrong citations (Faithfulness) and partial answers (Completeness).</li>
 <li>Relevance is the only metric that uses the reference answer. Faithfulness and Completeness judge the answer against the context my pipeline retrieved, so they measure my retrieval and generation, not the benchmark's context.</li>
 <li>I set a stricter threshold for Faithfulness (0.8) than for the other two (0.7), because an unsupported figure or a wrong citation is the most serious error for a broker and a compliance risk.</li>
+<li>I use an LLM judge, a semantic method, instead of lexical metrics such as BLEU or ROUGE. The answers rarely repeat the reference word for word: "oil held steady under $100" and the reference "oil prices remained relatively stable below 100 dollars per barrel" mean the same thing but share few words, so a lexical score would be low. A lexical score would also miss a changed figure or an added "not", which are the errors that matter most for a broker.</li>
 <li>The judge is an LLM, so scores can vary slightly between runs. I will not read much into differences of a few hundredths between pipelines.</li>
 </ul>
 </div>
@@ -12655,7 +12714,9 @@ Retrieved documents per source type:
 </li>
 <li><p><strong>Answers are fast.</strong> One answer takes about 2–3 seconds, so a broker can check the holdings of their book against the morning's news and filings in minutes, instead of reading 60–80 articles.</p>
 </li>
-<li><p><strong>The evaluation is useful but small.</strong> With 5 test questions, one question decided the ranking of the configurations, and the judge model changes the scores (about 0.80 for the baseline with gpt-4o-mini, 0.85 with gpt-4o). The test set also has no price questions. The scores show clear failures well, but they cannot rank similar pipelines with confidence.</p>
+<li><p><strong>Relevance is the lowest metric because of wording, not because the answers are wrong.</strong> For the baseline, Relevance is 0.70, against 0.92 for Faithfulness and 0.94 for Completeness. Many answers are correct and grounded but use different wording, or more or less detail, than the reference answer, and the judge penalizes some of these differences. On the oil question the reference itself asks for a fact that is not in the data (JP Morgan's outlook is cut off in the article), so no pipeline could match it.</p>
+</li>
+<li><p><strong>The evaluation is useful but small, and not fully stable.</strong> Running the same pipeline again changed the scores by about 0.02 in my development runs, and the best configuration changed between runs: the pipeline is not fully stable in the sense of the stability check (same prompt, repeated runs). With 5 test questions, one question decided the ranking of the configurations, and the judge model changes the scores (about 0.80 for the baseline with gpt-4o-mini, 0.85 with gpt-4o). The test set also has no price questions. The scores show clear failures well, but they cannot rank similar pipelines with confidence.</p>
 </li>
 </ul>
 </div>
@@ -12691,7 +12752,8 @@ Retrieved documents per source type:
 <li><strong>Prices as data, not as text.</strong> Index one summary document per ticker (latest close, monthly closes, change over 1, 3 and 6 months), or answer price questions directly from the price table. Similarity search over single daily rows cannot answer trend questions (test cases 2, 3 and 4).</li>
 <li><strong>Structured financial tables.</strong> Extract the key line items (net sales, cost of sales, net income) with their period and keep them next to the text chunks. This removes the most dangerous error I found in development, a cost figure reported as revenue in test case 1.</li>
 <li><strong>Hybrid search and re-ranking.</strong> Combine keyword search (BM25) with embeddings, so exact names and tickers such as SRXH always match, and re-rank the candidates before keeping the top k. This would also drop low-content chunks such as tables of contents.</li>
-<li><strong>A larger benchmark and a larger GEPA budget.</strong> Grow the test set to 30–50 questions that cover every source type, keep a separate validation set for choosing configurations, and run GEPA with more iterations and larger minibatches. With these sizes, differences of a few hundredths would become measurable.</li>
+<li><strong>A larger benchmark and a larger GEPA budget.</strong> Grow the test set to 30–50 questions that cover every source type, keep a separate validation set for choosing configurations, and run GEPA with more iterations and larger minibatches. I would also run each configuration several times and compare the averages (a stability check), so that one noisy run does not decide the choice. With these sizes, differences of a few hundredths would become measurable.</li>
+<li><strong>Validate the gold set before trusting the scores.</strong> Check that every reference answer can be answered from the indexed data, and have two experts review the reference answers to confirm they agree (inter-annotator agreement). The oil question shows why: its reference asks for JP Morgan's outlook, which is cut off in the news data, so it lowered the Relevance of every pipeline. Writing the reference answers in a consistent format would also reduce the penalty for correct answers phrased differently.</li>
 </ul>
 </div>
 </div>
