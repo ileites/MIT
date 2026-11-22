@@ -11320,6 +11320,10 @@ Scores per test question:
 <span class="c1"># - top_p: nucleus sampling (the model samples only from the most likely tokens that add up to top_p)</span>
 <span class="c1"># - max_tokens: maximum length of the answer</span>
 <span class="c1"># My baseline answers are a few hundred tokens long, so 400 tokens is tight but enough for a direct answer.</span>
+<span class="c1"># The three configurations follow the profiles suggested for the project, which move all four parameters together.</span>
+<span class="c1"># Two caveats: with temperature 0 the model almost always picks the most likely token, so the top_p of Config_1</span>
+<span class="c1"># has almost no effect; and max_tokens is a cap, not a length instruction (the model does not see it, it only</span>
+<span class="c1"># cuts an answer that runs longer).</span>
 
 <span class="n">RAG_CONFIGURATIONS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="p">{</span>
@@ -12148,8 +12152,9 @@ Saved best approach to: artifacts/best_final_approach.json
 <ul>
 <li>Config_2_Balanced (k=5, temperature 0.2) ranks first with 0.880, followed by Config_3_Context_Heavy (k=8, 0.856), the GEPA prompt (0.854), the baseline (0.851) and Config_1_Precision_Focused (k=3, 0.841). All five approaches are within 0.04 of each other.</li>
 <li>Config_2's lead comes almost entirely from one question. On the oil question its Relevance is 0.77, against 0.38–0.43 for the other approaches. Config_2 uses the same retrieval (k=5) and prompt as the GEPA row, so the difference comes from sampling (temperature 0.2) and the judge, not from a better context. Without the oil question, Config_2 and Config_3 are tied (0.895 and 0.890 on average).</li>
-<li>Config_1 (k=3) has the lowest Faithfulness (0.903) and Completeness (0.925): with only 3 chunks some questions lose information, as I expected.</li>
+<li>Config_1 (k=3) has the lowest Completeness (0.925), as I expected: with only 3 chunks some questions lose information. It also has the lowest Faithfulness (0.903), the opposite of what I expected from a cleaner context, so the name "Precision_Focused" did not hold in this run.</li>
 <li>Response time does not depend on <code>k</code>: all approaches answer in 2.0–2.2 seconds on average, and evaluating one configuration takes about 35 seconds. No answer was cut by <code>max_tokens</code>, even with the 400-token limit of Config_1.</li>
+<li>The design of the comparison limits what it can show. Each configuration changes <code>k</code>, <code>temperature</code>, <code>top_p</code> and <code>max_tokens</code> at once, so a difference cannot be attributed to one parameter. Two of the four had no real effect here: <code>max_tokens</code> is only a cap and no answer reached it, and with temperature 0 the <code>top_p</code> of Config_1 changes almost nothing. In practice, the comparison tests the number of chunks (3, 5, 8) together with a small amount of sampling (temperature 0–0.4). I describe a cleaner design in the Recommendations.</li>
 <li>The ranking is not stable: in my development runs Config_2 ranked first once and Config_3 twice. I select the approach with the highest overall score, as planned, but treat the choice as provisional. Config_2 is also a sensible choice for cost: it keeps the baseline's k=5, so it sends fewer tokens per question than Config_3 (k=8).</li>
 </ul>
 </div>
@@ -12754,7 +12759,46 @@ Retrieved documents per source type:
 <li><strong>Hybrid search and re-ranking.</strong> Combine keyword search (BM25) with embeddings, so exact names and tickers such as SRXH always match, and re-rank the candidates before keeping the top k. This would also drop low-content chunks such as tables of contents.</li>
 <li><strong>A larger benchmark and a larger GEPA budget.</strong> Grow the test set to 30–50 questions that cover every source type, keep a separate validation set for choosing configurations, and run GEPA with more iterations and larger minibatches. I would also run each configuration several times and compare the averages (a stability check), so that one noisy run does not decide the choice. With these sizes, differences of a few hundredths would become measurable.</li>
 <li><strong>Validate the gold set before trusting the scores.</strong> Check that every reference answer can be answered from the indexed data, and have two experts review the reference answers to confirm they agree (inter-annotator agreement). The oil question shows why: its reference asks for JP Morgan's outlook, which is cut off in the news data, so it lowered the Relevance of every pipeline. Writing the reference answers in a consistent format would also reduce the penalty for correct answers phrased differently.</li>
+<li><strong>One factor at a time in the configuration comparison.</strong> Instead of three profiles that change four parameters together, I would change one parameter per comparison, with the baseline (k=5, temperature 0) as the reference. Since retrieval is the limit (recall@5 of 0.49), the first question is whether more chunks help; only then would I test temperature. I would fix <code>top_p</code> at 1.0, so that only one sampling parameter changes, and keep <code>max_tokens</code> at 1000 as a cost cap. The names say what changes, not the result I expect:</li>
 </ul>
+<table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>k</th>
+<th>temperature</th>
+<th>top_p</th>
+<th>max_tokens</th>
+<th>Question it answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Narrow_Context</td>
+<td>3</td>
+<td>0</td>
+<td>1.0</td>
+<td>1000</td>
+<td>Does less noise help? (vs baseline)</td>
+</tr>
+<tr>
+<td>Wide_Context</td>
+<td>10</td>
+<td>0</td>
+<td>1.0</td>
+<td>1000</td>
+<td>Does more recall help? (vs baseline)</td>
+</tr>
+<tr>
+<td>Wide_Context_Sampled</td>
+<td>10</td>
+<td>0.3</td>
+<td>1.0</td>
+<td>1000</td>
+<td>Does temperature add anything? (vs Wide_Context)</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
 </div>
