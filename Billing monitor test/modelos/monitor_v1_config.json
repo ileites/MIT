@@ -1,0 +1,72 @@
+{
+  "version": "v1",
+  "entrenado": "2026-11-27 13:12",
+  "datos": {
+    "desde": "2026-05-01 00:00:00",
+    "hasta": "2026-11-26 15:00:00"
+  },
+  "dias_confirmar_cambio": 3,
+  "niveles": {
+    "24 h": {
+      "operadoras": "todas",
+      "features": [
+        "dia_semana",
+        "es_finde",
+        "log_med_franja_7d",
+        "log_med_franja_dia_4s",
+        "log_media_7d",
+        "dia_mes",
+        "dias_fin_mes"
+      ],
+      "cuantiles": [
+        0.05,
+        0.5,
+        0.95
+      ],
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 300,
+        "max_leaf_nodes": 31,
+        "min_samples_leaf": 50,
+        "l2_regularization": 0.0,
+        "max_features": 1.0
+      },
+      "umbral_min_cobros": 30
+    },
+    "3 h": {
+      "operadoras": [
+        82,
+        59,
+        14,
+        80,
+        32,
+        319,
+        5
+      ],
+      "features": [
+        "franja",
+        "dia_semana",
+        "es_finde",
+        "log_med_franja_7d",
+        "log_med_franja_dia_4s",
+        "log_media_7d",
+        "dia_mes",
+        "dias_fin_mes"
+      ],
+      "cuantiles": [
+        0.01,
+        0.5,
+        0.99
+      ],
+      "params": {
+        "learning_rate": 0.05,
+        "max_iter": 200,
+        "max_leaf_nodes": 63,
+        "min_samples_leaf": 20,
+        "l2_regularization": 1.0,
+        "max_features": 0.8
+      },
+      "umbral_min_cobros": 10
+    }
+  }
+}
