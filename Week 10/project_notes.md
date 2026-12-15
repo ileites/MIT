@@ -165,3 +165,16 @@ _(to be filled as we go)_
 - Oil question: JP Morgan outlook is truncated in the news data -> low Relevance is a data limit.
 - Rewrote all observations (1.4, 1.7, 2.2, 2.4, 3, 4) and the Conclusion; aligned Objective text with the metrics/parameters actually used; removed "Power Ahead".
 - Exported HTML (nbconvert, no re-execution). Backup before edits: scratchpad/backup_final_run_before_obs.ipynb.
+
+## 9. Grade and grader feedback (received 2026-12-15)
+
+**Grade: 60/60.**
+
+Grader feedback (verbatim):
+
+> The notebook reports preparation counts and issues for a persisted Chroma index built from 27 filings, and it provides grounded QA, five-case evaluation, three tuned configurations, and GlobalEdge recommendations. The preparation step loads `sec_filings_10k.txt` rather than the specified `sec_filings_10q.pdf`. In the data-loading section, point the filings path to `sec_filings_10q.pdf` and load that required source. Then rerun filing cleaning, chunking, and vector-store creation, and update the preparation counts and observations to reflect the required PDF.
+
+**Notes:**
+- Full marks despite the comment: it did not cost points.
+- The only issue raised is the `.txt` vs `.pdf` source (see §2). We used `sec_filings_10k.txt` because it was the only filings file in the dataset folder, and the course forum confirmed on 2026-11-15 that the `.txt` was intentional (§8 log). The grader still expected `sec_filings_10q.pdf`, which we never had.
+- Lesson for future projects: when the instructions name a file that differs from the one provided, say so in the notebook itself (data-loading markdown), including the forum confirmation, so the grader sees why.

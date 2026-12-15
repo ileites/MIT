@@ -201,3 +201,25 @@ python -m ipykernel install --user --name mit-env --display-name "Python 3.11 (m
   - La observación de RF cita un "R² en train 0,59" que no se calcula en ninguna celda.
   - Typos "Ramdom Forest".
 - [ ] Después de volver a correr, confirmar que las observaciones de la comparación final siguen siendo válidas (el mejor modelo sigue siendo el RF base).
+
+---
+
+## 7. Nota y feedback del corrector (Week 4 – Customer Segmentation)
+
+**Nota: 56/60.**
+
+Feedback del corrector (textual):
+
+> Your segmentation analysis ties summary statistics, distribution and correlation checks, preprocessing, and cluster diagnostics into a clear case for three customer groups and practical actions for retention, basket growth, conversion, channel focus, and marketing budget allocation. Your preprocessing choices are well grounded, especially removing clear data entry issues, deriving Age from birth year, keeping meaningful high spenders, reducing the feature set for clustering, and scaling the final variables for a distance-based method.
+>
+> In the exploratory analysis, you concentrated on numeric patterns such as income, spending, purchases, and web visits; add campaign response and categorical demographic analysis, and show how those categories relate to spending, purchases, and the final segment behavior. In the notebook presentation, code artifacts, extra output, and loose formatting remain visible; remove the clutter and tighten the layout so the final analysis looks clean throughout and matches the quality of the modeling and recommendations.
+
+**Qué destacó:**
+- Caso claro para 3 segmentos de clientes, con acciones prácticas (retención, ticket promedio, conversión, canales, presupuesto de marketing).
+- Preprocessing bien justificado: errores de carga eliminados, Age derivada del año de nacimiento, clientes de alto gasto conservados, menos variables para el clustering, variables escaladas para un método basado en distancias.
+
+**Dónde se perdieron los 4 puntos:**
+- **EDA:** solo patrones numéricos (ingreso, gasto, compras, visitas web). Faltó cruzar la respuesta a campañas y las categóricas demográficas con el gasto, las compras y los segmentos finales.
+- **Presentación:** restos de código, outputs de más y formato desprolijo.
+
+**Lección para próximos proyectos:** cruzar siempre las variables categóricas con el target o los segmentos, y limpiar los outputs (reprs de modelos, Series/DataFrames sueltos, prints redundantes) sin borrar código.

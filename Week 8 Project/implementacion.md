@@ -269,3 +269,27 @@
 - [x] Comparación: incluir métricas de **train y test** de los 3 modelos (el Low Code solo arma la tabla de test).
 - [x] Insights: explicar **cómo el modelo elegido apoya el proceso de certificación** en adelante.
 - [x] Código bien comentado.
+
+---
+
+## 9. Nota y feedback del corrector (recibido 2026-12-15)
+
+**Nota: 60/60.**
+
+Feedback del corrector (textual):
+
+> Your report chooses Logistic Regression as a screening aid because it had the strongest test F1-score and recall with a small train-test gap, and it uses education, job experience, and wage unit patterns to describe applicants with higher and lower certification rates. The main pieces still missing are a concrete plan for checking wage data quality and a concrete process for handling applicants the model may miss.
+>
+> You lay out the workflow clearly from business problem to model comparison, and your preprocessing choices, especially fixing negative employee counts, keeping plausible outliers, excluding the identifier, and fitting scaling without test data, are well specified. In the recommendations, you identify education, experience, and wage-unit effects, but you stop short of turning them into review actions; add a short decision process that shows how reviewers should use those factors together with Logistic Regression probabilities to prioritize cases. You also flag wage data quality and missed certifiable applicants, so add explicit checks for wage-unit entries and a monitoring step for false negatives so the screening aid does not overlook strong applicants.
+
+**Qué destacó:**
+- Flujo claro desde el problema de negocio hasta la comparación de modelos.
+- Preprocessing bien justificado: corrección de cantidades negativas de empleados, outliers plausibles conservados, identificador excluido, scaler ajustado sin datos de test.
+- Elección de Logistic Regression justificada con F1 y recall en test y poca diferencia entre train y test.
+
+**Qué faltó (no restó puntos):**
+- Pasar de insights a **acciones de revisión**: un proceso de decisión corto que combine educación, experiencia y unidad de salario con la probabilidad de Logistic Regression para priorizar casos.
+- Un **plan concreto de calidad de datos de salario**: chequeos explícitos de la unidad de salario (wage unit).
+- Un **paso de monitoreo de falsos negativos**, para que el modelo no deje afuera a postulantes que sí merecían la certificación.
+
+**Lección para próximos proyectos:** cuando las recomendaciones mencionan un riesgo (calidad de datos, errores del modelo), agregar el paso concreto que lo controla: qué se revisa, quién lo revisa y cada cuánto.

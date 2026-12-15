@@ -147,3 +147,15 @@ File: `Multi-Agent Collaboration and Agent Evaluation.pdf` (proprietary GL conte
 - [x] Install missing packages in `mit-env`.
 - [x] Verify `gpt-5.6-luna` on the proxy.
 - [x] `config.json` untracked and added to `.gitignore` (commit 8f58b31). It is still in old commits of the history → rotate the key if the repo is public.
+
+## 9. Grade and grader feedback (received 2026-12-15)
+
+**Grade: 60/60.**
+
+Grader feedback (verbatim):
+
+> Your notebook implements a multi-agent delivery exception workflow with deterministic tools, playbook retrieval, agent routing, and audited decisions, and it reports all five evaluation dimensions across ten shipments. The test set is small and the agent instructions were written with those cases in view, so the perfect task-completion and escalation results do not establish production readiness. Broaden testing with more varied cases before relying on these results operationally. Then run the proposed shadow-mode pilot alongside dispatchers for a few weeks without sending messages, retain human review for sensitive cases, and track business KPIs.
+
+**Takeaways for future projects:**
+- Full marks, but 100% scores on a small test set that the prompts were tuned on are not proof of production readiness: say so explicitly and propose a broader, held-out test set.
+- Next steps the grader endorsed: more varied test cases → shadow-mode pilot with dispatchers (no messages sent) for a few weeks → keep human review for sensitive cases → track business KPIs.
